@@ -6,8 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi python3-numpy python3-pil
-      - run: python3 -I src/f3x/build_f3x.py src/watch/apps/chess.c chess.f3x --icon-kind dice
+      - run: python3 -I src/f3x/build_f3x.py --name "Chess" --icon-kind dice src/watch/apps/chess.c chess.f3x
       - uses: actions/upload-artifact@v4
         with:
           name: chess-f3x
           path: chess.f3x
+
